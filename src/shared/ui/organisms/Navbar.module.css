@@ -40,6 +40,7 @@
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-pill);
   font-weight: 500;
+  white-space: nowrap;
   color: var(--color-text-muted);
   transition: color var(--duration-base);
 }
@@ -111,7 +112,7 @@
     display: block;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1120px) {
   .desktop {
     display: block;
   }
