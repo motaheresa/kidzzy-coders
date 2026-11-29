@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { navLinks, site } from "@/shared/config/site";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { navLinks } from "@/shared/config/site";
 import { gsap, useGSAP, ScrollTrigger, motionQueries } from "@/shared/lib/gsap";
 import { cn } from "@/shared/lib/cn";
 import { Logo } from "../atoms/Logo";
@@ -13,7 +15,9 @@ export function Navbar() {
   const root = useRef<HTMLElement>(null);
   const indicator = useRef<HTMLSpanElement>(null);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<string>("#home");
+  const pathname = usePathname();
+  const [section, setSection] = useState<string>("/#home");
+  const active = pathname === "/" ? section : pathname;
   const [scrolled, setScrolled] = useState(false);
 
   // Entrance + section tracking.
@@ -30,13 +34,14 @@ export function Navbar() {
       ScrollTrigger.create({ start: 24, end: "max", onToggle: (self) => setScrolled(self.isActive) });
 
       navLinks.forEach(({ href }) => {
-        const section = document.querySelector(href);
-        if (!section) return;
+        const id = href.split("#")[1];
+        const target = id ? document.getElementById(id) : null;
+        if (!target) return;
         ScrollTrigger.create({
-          trigger: section,
+          trigger: target,
           start: "top 45%",
           end: "bottom 45%",
-          onToggle: (self) => self.isActive && setActive(href),
+          onToggle: (self) => self.isActive && setSection(href),
         });
       });
       return () => mm.revert();
@@ -80,25 +85,22 @@ export function Navbar() {
           <ul role="list" className={styles.links}>
             {navLinks.map((l) => (
               <li key={l.href} data-nav-item>
-                <a
+                <Link
                   href={l.href}
                   data-desktop-link
                   className={cn(styles.link, active === l.href && styles.active)}
                   aria-current={active === l.href ? "true" : undefined}
                 >
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
         </nav>
 
         <div className={styles.actions}>
-          <a href={`tel:${site.phoneIntl}`} className={styles.phone} data-nav-item aria-label={`اتصل بينا ${site.phone}`}>
-            <Icon name="phone" size={20} />
-          </a>
           <div data-nav-item className={styles.cta}>
-            <Button href="#subscribe" variant="primary">
+            <Button href="/#subscribe" variant="primary">
               احجز حصة مجانية
             </Button>
           </div>
@@ -120,15 +122,15 @@ export function Navbar() {
         <ul role="list">
           {navLinks.map((l) => (
             <li key={l.href} data-mobile-link>
-              <a href={l.href} onClick={() => setOpen(false)}>
+              <Link href={l.href} onClick={() => setOpen(false)}>
                 {l.label}
                 <Icon name="arrowLeft" size={20} />
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
         <div data-mobile-link className={styles.mobileCta}>
-          <Button href="#subscribe" size="lg" onClick={() => setOpen(false)}>
+          <Button href="/#subscribe" size="lg" onClick={() => setOpen(false)}>
             احجز الحصة الاولى مجانا
           </Button>
         </div>

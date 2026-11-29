@@ -40,6 +40,7 @@
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-pill);
   font-weight: 500;
+  white-space: nowrap;
   color: var(--color-text-muted);
   transition: color var(--duration-base);
 }
@@ -61,20 +62,6 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-}
-.phone {
-  display: none;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-md);
-  background: var(--white);
-  border: 1.5px solid var(--ink-200);
-  color: var(--color-primary-strong);
-  transition: background-color var(--duration-base);
-}
-.phone:hover {
-  background: var(--violet-50);
 }
 .cta {
   display: none;
@@ -125,12 +112,9 @@
     display: block;
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1120px) {
   .desktop {
     display: block;
-  }
-  .phone {
-    display: grid;
   }
   .burger,
   .mobile {

@@ -59,6 +59,23 @@ export function useSubscriptionForm<S extends z.ZodTypeAny>(schema: S) {
     return false;
   }
 
+  /** Validates part of the form (e.g. one step) and shows its errors. Returns true when valid. */
+  function check(part: z.ZodTypeAny, values: Record<string, unknown>) {
+    const parsed = part.safeParse(values);
+    setErrors(parsed.success ? {} : fieldErrors(parsed.error));
+    return parsed.success;
+  }
+
+  /** Hides a field's error once the user changes it. */
+  function clearError(field: string) {
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  }
+
   /** Props that wire a control to its FormField message. */
   const control = (field: string) => ({
     id: field,
@@ -67,5 +84,5 @@ export function useSubscriptionForm<S extends z.ZodTypeAny>(schema: S) {
     "aria-describedby": `${field}-msg`,
   });
 
-  return { status, errors, message, submit, control };
+  return { status, errors, message, submit, check, clearError, control };
 }

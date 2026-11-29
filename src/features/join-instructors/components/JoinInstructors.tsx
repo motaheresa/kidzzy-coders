@@ -1,7 +1,7 @@
 import { Container } from "@/shared/ui/atoms/Container";
 import { Doodle } from "@/shared/ui/atoms/Doodle";
 import { Icon, type IconName } from "@/shared/ui/atoms/Icon";
-import { SectionHeader } from "@/shared/ui/molecules/SectionHeader";
+import { Badge } from "@/shared/ui/atoms/Badge";
 import { InstructorForm } from "@/features/subscriptions";
 import styles from "./JoinInstructors.module.css";
 
@@ -12,24 +12,25 @@ const perks: { icon: IconName; title: string; text: string }[] = [
   { icon: "users", title: "جروبات صغيرة", text: "عدد قليل في كل جروب، فتقدر تهتم بكل طفل." },
 ];
 
-const steps = ["تبعت الفورم", "مكالمة تعارف", "حصة تجريبية", "تبدا معانا"];
+const steps = ["تبعت الفورم", "مقابلة تعارف", "حصة تجريبية", "تبدا معانا"];
 
+/** Content of the /join page: why teach with us, the steps, and the two-step application form. */
 export function JoinInstructors() {
   return (
     <section id="teach" className={styles.section} aria-labelledby="teach-title">
       <Doodle kind="triangle" color="var(--yellow-400)" size={40} motion="drift" style={{ top: "8%", insetInlineStart: "10%" }} parallax={0.3} />
       <Doodle kind="squiggle" color="var(--violet-200)" size={90} motion="none" style={{ bottom: "10%", insetInlineEnd: "3%" }} />
       <Container>
-        <SectionHeader
-          id="teach-title"
-          eyebrow="انضم لفريقنا"
-          title={
-            <>
-              بتحب البرمجة والاطفال؟ <span className="hl">درّس معانا</span>
-            </>
-          }
-          subtitle="بندور على مدرسين بيعرفوا يشرحوا ببساطة وصبر، في Scratch وMIT App Inventor وPython والمواقع والذكاء الاصطناعي."
-        />
+        <header className={styles.intro}>
+          <Badge tone="lilac">انضم لفريقنا</Badge>
+          <h1 id="teach-title" className={styles.title}>
+            بتحب البرمجة والاطفال؟ <span className="hl">درّس معانا</span>
+          </h1>
+          <p className={styles.lead}>
+            بندور على مدرسين بيعرفوا يشرحوا ببساطة وصبر، في Scratch وMIT App Inventor وPython والمواقع والذكاء الاصطناعي. التقديم
+            خطوتين وبياخد دقايق.
+          </p>
+        </header>
         <div className={styles.layout}>
           <div className={styles.side}>
             <ul role="list" className={styles.perks}>
@@ -61,7 +62,7 @@ export function JoinInstructors() {
               </p>
             </div>
           </div>
-          <div className={styles.formCard} data-reveal="up">
+          <div className={styles.formCard} id="apply">
             <InstructorForm />
           </div>
         </div>

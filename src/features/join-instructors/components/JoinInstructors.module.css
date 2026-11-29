@@ -1,7 +1,35 @@
 .section {
   position: relative;
-  padding-block: var(--section-pad-y);
-  background: linear-gradient(180deg, transparent, var(--color-surface-soft) 25%);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) var(--section-pad-y);
+  background:
+    radial-gradient(60% 50% at 10% 0%, rgb(248 160 248 / 0.2), transparent 70%),
+    radial-gradient(50% 40% at 95% 10%, rgb(236 202 19 / 0.14), transparent 70%);
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 760px;
+  margin: 0 auto clamp(2.5rem, 5vw, 3.5rem);
+  text-align: center;
+  animation: rise 0.8s var(--ease-out) both;
+}
+.title {
+  font-size: var(--size-3xl);
+}
+.title :global(.hl) {
+  color: var(--color-primary);
+}
+.lead {
+  font-size: var(--size-lg);
+  color: var(--color-text-muted);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
 }
 .layout {
   display: grid;
@@ -94,6 +122,15 @@
   border-radius: var(--radius-xl);
   box-shadow: 0 30px 70px rgb(78 0 146 / 0.12);
   border-top: 6px solid var(--yellow-400);
+}
+.formCard {
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+@media (max-width: 1023px) {
+  /* On small screens the form comes right after the intro. */
+  .formCard {
+    order: -1;
+  }
 }
 @media (min-width: 1024px) {
   .layout {

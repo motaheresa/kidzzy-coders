@@ -8,8 +8,6 @@ export const site = {
   description:
     "اكاديمية كيدزي كودرز بتعلم ولادك البرمجة اونلاين في حصص لايف وجروبات صغيرة، من Scratch وMIT App Inventor لحد Python والمواقع والتطبيقات والذكاء الاصطناعي. الحصة الاولى مجانا.",
   locale: "ar_EG",
-  phone: "01034957234",
-  phoneIntl: "+201034957234",
   whatsapp: "201034957234",
   email: "kidzzycoders.eg@gmail.com",
   facebook: "https://www.facebook.com/profile.php?id=61576895593279",
@@ -19,10 +17,11 @@ export const site = {
 export const whatsappLink = (text = "اهلا، عايز استفسر عن كورسات البرمجة للاطفال") =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
+/* Hrefs start with "/" so they also work from other pages (e.g. /join). */
 export const navLinks = [
-  { href: "#home", label: "الرئيسية" },
-  { href: "#path", label: "المسار" },
-  { href: "#projects", label: "شغل طلابنا" },
-  { href: "#faq", label: "اسئلة شائعة" },
-  { href: "#teach", label: "انضم كمدرس" },
+  { href: "/#home", label: "الرئيسية" },
+  { href: "/#path", label: "المسار" },
+  { href: "/#projects", label: "شغل طلابنا" },
+  { href: "/#faq", label: "اسئلة شائعة" },
+  { href: "/join", label: "انضم كمدرس" },
 ] as const;

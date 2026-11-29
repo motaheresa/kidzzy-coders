@@ -1,7 +1,6 @@
 import { Container } from "@/shared/ui/atoms/Container";
 import { Doodle } from "@/shared/ui/atoms/Doodle";
 import { Icon, type IconName } from "@/shared/ui/atoms/Icon";
-import { site } from "@/shared/config/site";
 import { ParentForm } from "./ParentForm";
 import styles from "./SubscribeSection.module.css";
 
@@ -36,10 +35,6 @@ export function SubscribeSection() {
                 </li>
               ))}
             </ul>
-            <a className={styles.call} href={`tel:${site.phoneIntl}`}>
-              <Icon name="phone" size={18} />
-              او كلمنا: <span dir="ltr">{site.phone}</span>
-            </a>
           </div>
           <div className={styles.formCard}>
             <ParentForm />

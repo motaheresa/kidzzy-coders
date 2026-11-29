@@ -10,7 +10,7 @@ import { HowItWorks } from "@/features/how-it-works/components/HowItWorks";
 import { Projects } from "@/features/projects/components/Projects";
 import { SubscribeSection } from "@/features/subscriptions/components/SubscribeSection";
 import { Faq } from "@/features/faq/components/Faq";
-import { JoinInstructors } from "@/features/join-instructors/components/JoinInstructors";
+import { TeachCta } from "@/features/join-instructors/components/TeachCta";
 
 export default function HomePage() {
   return (
@@ -25,7 +25,7 @@ export default function HomePage() {
         <Projects />
         <SubscribeSection />
         <Faq />
-        <JoinInstructors />
+        <TeachCta />
       </main>
       <Footer />
       <WhatsAppFab />

@@ -8,7 +8,7 @@ small Google Apps Script web app, which appends a row to the right tab of a Goog
 Create a Google Sheet with two tabs named exactly:
 
 - `Parents`, header row: `submittedAt | parentName | phone | childAge | preferredTime | source | fbclid | page`
-- `Instructors`, header row: `submittedAt | fullName | phone | email | tracks | experience | cvUrl | about | source`
+- `Instructors`, header row: `submittedAt | fullName | phone | email | tracks | experience | cvUrl | rateAccepted | sampleType | videoUrl | about | source`
 
 The script writes values by these header names, so the column order is up to you.
 
