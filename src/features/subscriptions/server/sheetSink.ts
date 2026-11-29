@@ -9,6 +9,9 @@ import { EXPERIENCE, INSTRUCTOR_RATE, PREFERRED_TIMES, TRACKS, type Subscription
 
 type SheetRow = { sheet: "Parents" | "Instructors"; values: Record<string, string | number> };
 
+/** A leading apostrophe makes Sheets keep the value as text, so phone numbers keep their leading 0. */
+const asText = (v: string) => `'${v}`;
+
 function toRow(s: Subscription): SheetRow {
   const t = s.tracking ?? {};
   const source = [t.utm_source, t.utm_medium, t.utm_campaign, t.utm_content].filter(Boolean).join(" / ");
@@ -20,7 +23,7 @@ function toRow(s: Subscription): SheetRow {
       values: {
         submittedAt,
         parentName: s.parentName,
-        phone: s.phone,
+        phone: asText(s.phone),
         childAge: s.childAge,
         preferredTime: PREFERRED_TIMES[s.preferredTime],
         source,
@@ -34,7 +37,7 @@ function toRow(s: Subscription): SheetRow {
     values: {
       submittedAt,
       fullName: s.fullName,
-      phone: s.phone,
+      phone: asText(s.phone),
       email: s.email,
       tracks: s.tracks.map((k) => TRACKS[k]).join("، "),
       experience: EXPERIENCE[s.experience],
