@@ -80,6 +80,30 @@
 .name {
   font-size: var(--size-xl);
 }
+.duration {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--violet-50);
+  color: var(--violet-700);
+  font-size: var(--size-sm);
+  font-weight: 500;
+  line-height: 1.9;
+  white-space: nowrap;
+}
+.plan {
+  font-size: var(--size-xs);
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+}
 .summary {
   color: var(--color-text-muted);
 }

@@ -115,6 +115,13 @@ export function LearningPath() {
                   <Icon name={s.icon} size={28} />
                 </span>
                 <h3 className={styles.name}>{s.name}</h3>
+                <p className={styles.duration}>
+                  <span className={styles.chip}>
+                    <Icon name="clock" size={16} />
+                    {s.duration}
+                  </span>
+                  {s.plan ? <span className={styles.plan}>{s.plan}</span> : null}
+                </p>
                 <p className={styles.summary}>{s.summary}</p>
                 <ul role="list" className={styles.builds} aria-label="امثلة على اللي بيعمله">
                   {s.builds.map((b) => (

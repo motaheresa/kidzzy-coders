@@ -11,13 +11,6 @@ import { site } from "@/shared/config/site";
 import { HeroScene } from "./HeroScene";
 import styles from "./Hero.module.css";
 
-const trust = [
-  { icon: "users", text: "جروبات صغيرة" },
-  { icon: "calendar", text: "حصتين في الاسبوع" },
-  { icon: "gamepad", text: "مشاريع والعاب حقيقية" },
-  { icon: "wallet", text: "اشتراك شهري من غير باكدجات" },
-] as const;
-
 export function Hero() {
   const root = useRef<HTMLElement>(null);
 
@@ -216,14 +209,6 @@ export function Hero() {
             </Button>
           </div>
 
-          <ul role="list" className={styles.trust} data-hero-trust>
-            {trust.map((t) => (
-              <li key={t.text}>
-                <Icon name={t.icon} size={20} />
-                {t.text}
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className={styles.visual} data-hero data-hero-visual>

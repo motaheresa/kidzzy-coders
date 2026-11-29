@@ -17,12 +17,12 @@ The script writes values by these header names, so the column order is up to you
 In the sheet: **Extensions → Apps Script**, replace the code with:
 
 ```js
-const SECRET = "PUT-A-LONG-RANDOM-STRING-HERE";
-
+// The secret is not in the code: it lives in Project Settings → Script properties → WEBHOOK_SECRET.
 function doPost(e) {
   try {
     const body = JSON.parse(e.postData.contents);
-    if (body.secret !== SECRET) return json({ ok: false, error: "unauthorized" });
+    const secret = PropertiesService.getScriptProperties().getProperty("WEBHOOK_SECRET");
+    if (!secret || body.secret !== secret) return json({ ok: false, error: "unauthorized" });
     if (body.sheet !== "Parents" && body.sheet !== "Instructors") return json({ ok: false, error: "bad sheet" });
 
     const sheet = SpreadsheetApp.getActive().getSheetByName(body.sheet);
@@ -45,6 +45,8 @@ function json(obj) {
 }
 ```
 
+Then **Project Settings → Script properties → Add**: name `WEBHOOK_SECRET`, value a long random string.
+
 ## 3. Deploy
 
 **Deploy → New deployment → Web app**: *Execute as: Me*, *Who has access: Anyone*.
@@ -55,7 +57,7 @@ Copy the web app URL.
 | Name | Value |
 | --- | --- |
 | `SUBSCRIPTIONS_WEBHOOK_URL` | the web app URL |
-| `SUBSCRIPTIONS_WEBHOOK_SECRET` | the same string as `SECRET` in the script |
+| `SUBSCRIPTIONS_WEBHOOK_SECRET` | the same string as the `WEBHOOK_SECRET` script property |
 | `NEXT_PUBLIC_SITE_URL` | the site's final URL, e.g. `https://kidzzycoders.com` |
 
 Redeploy after adding them. Until they are set, the forms answer with an error message

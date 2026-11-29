@@ -1,17 +1,33 @@
 import { Container } from "@/shared/ui/atoms/Container";
 import { Doodle } from "@/shared/ui/atoms/Doodle";
-import { Icon } from "@/shared/ui/atoms/Icon";
+import { Icon, type IconName } from "@/shared/ui/atoms/Icon";
 import { FeatureCard } from "@/shared/ui/molecules/FeatureCard";
 import { SectionHeader } from "@/shared/ui/molecules/SectionHeader";
 import styles from "./WhyUs.module.css";
 
+/* The three reasons that set the academy apart, shown big. */
+const highlights: { icon: IconName; title: string; text: string }[] = [
+  {
+    icon: "route",
+    title: "رحلة تعليمية كاملة",
+    text: "مش كورس وخلاص. ابنك بيمشي في مسار متدرج ليفل بليفل، من اول بلوك في Scratch لحد Python والتخصص اللي يحبه.",
+  },
+  {
+    icon: "trophy",
+    title: "مسابقات وجوايز",
+    text: "بنعمل مسابقات برمجة لطلابنا، فبيراجعوا ويتحمسوا ويقيسوا مستواهم ويكسبوا جوايز.",
+  },
+  {
+    icon: "medal",
+    title: "بنرشح طلابنا لمسابقات على مستوى مصر",
+    text: "الطلاب المتميزين بنجهزهم ونرشحهم لمسابقات البرمجة على مستوى الجمهورية.",
+  },
+];
+
 const reasons = [
-  { icon: "users", tone: "violet", title: "جروب صغير واهتمام بكل طفل", text: "عدد قليل في كل جروب، فالمدرس بيتابع كل طفل بنفسه وبيعرف هو فين بالظبط." },
+  { icon: "users", tone: "violet", title: "طفلين او 3 بس في الجروب", text: "المدرس بيتابع كل طفل بنفسه وبيعرف هو فين بالظبط." },
   { icon: "brain", tone: "lilac", title: "بيتعلم يفكر مش يحفظ", text: "بنركز على التفكير المنطقي وحل المشاكل، فاللي بيتعلمه بينفعه في المدرسة وفي حياته." },
-  { icon: "gamepad", tone: "yellow", title: "بيصنع العابه بايده", text: "من اول حصة ابنك بيبني حاجة يقدر يلعبها ويوريها لصحابه، فبيفضل متحمس." },
-  { icon: "sparkles", tone: "mint", title: "الذكاء الاصطناعي صح", text: "في زمن الAI بيتعلم يستخدمه كاداة تساعده، بدل ما يعتمد عليه ويبطل يفكر." },
-  { icon: "award", tone: "violet", title: "متابعة واختبار وشهادة", text: "بعد كل ليفل مراجعة وورشة حل مشاكل واختبار انتقال، وبعدها شهادة تفرحه." },
-  { icon: "wallet", tone: "yellow", title: "اشتراك شهري من غير التزام", text: "بتدفع كل شهر بشهره، ومفيش باكدجات بتلزمك بكذا شهر قبل ما تشوف النتيجة." },
+  { icon: "award", tone: "yellow", title: "اختبار وشهادة كل ليفل", text: "مراجعة وورشة حل مشاكل واختبار انتقال، وبعدها شهادة تفرحه." },
 ] as const;
 
 export function WhyUs() {
@@ -25,14 +41,27 @@ export function WhyUs() {
           eyebrow="ليه كيدزي كودرز؟"
           title={
             <>
-              مش مجرد كورس، دي <span className="hl">رحلة</span> بيحبها ابنك
+              مش مجرد كورس، دي <span className="hl">رحلة</span> بيكملها ابنك
             </>
           }
-          subtitle="كل حاجة عندنا معمولة عشان الطفل يحب البرمجة ويكمل فيها، وانت تشوف النتيجة بعينك."
         />
+        <ul role="list" className={styles.highlights}>
+          {highlights.map((h, i) => (
+            <li key={h.title} className={styles.highlight} data-reveal="card">
+              <span className={styles.num} aria-hidden>
+                0{i + 1}
+              </span>
+              <span className={styles.hIcon} aria-hidden>
+                <Icon name={h.icon} size={32} />
+              </span>
+              <h3>{h.title}</h3>
+              <p>{h.text}</p>
+            </li>
+          ))}
+        </ul>
         <div className={styles.grid}>
           {reasons.map((r) => (
-            <FeatureCard key={r.title} icon={<Icon name={r.icon} size={28} />} tone={r.tone} title={r.title} text={r.text} />
+            <FeatureCard key={r.title} icon={<Icon name={r.icon} size={26} />} tone={r.tone} title={r.title} text={r.text} />
           ))}
         </div>
       </Container>
