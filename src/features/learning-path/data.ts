@@ -6,7 +6,7 @@ export type Stage = {
   icon: IconName;
   color: string;
   summary: string;
-  /** Length shown on the card. Each level = 6 sessions + review + workshop + test = 9 sessions, at 2 sessions a week. */
+  /** Course length shown on the card, as set by the academy. */
   duration: string;
   plan?: string;
   builds: string[];
@@ -20,7 +20,7 @@ export const stages: Stage[] = [
     icon: "puzzle",
     color: "var(--yellow-400)",
     summary: "بيبرمج بالبلوكات ويتعلم يفكر زي المبرمج، من غير ما يكتب ولا سطر كود.",
-    duration: "حوالي 4 شهور ونص",
+    duration: "4 شهور",
     plan: "4 ليفلات · 36 سيشن",
     builds: ["العاب منصات ومتاهات", "قصص متحركة", "العاب تجميع ونقط"],
   },
@@ -30,7 +30,7 @@ export const stages: Stage[] = [
     icon: "smartphone",
     color: "var(--mint-400)",
     summary: "بيعمل تطبيقات موبايل حقيقية ويجربها على تليفونه بنفسه.",
-    duration: "حوالي 3 شهور ونص",
+    duration: "شهرين",
     plan: "3 ليفلات · 27 سيشن",
     builds: ["تطبيق كويز", "الة حاسبة", "العاب موبايل بسيطة"],
   },
@@ -40,8 +40,8 @@ export const stages: Stage[] = [
     icon: "code",
     color: "var(--sky-400)",
     summary: "اول لغة برمجة حقيقية: بيكتب كود بايده ويرسم بالturtle ويبني العاب.",
-    duration: "حوالي 4 شهور ونص",
-    plan: "4 ليفلات · 36 سيشن",
+    duration: "6 شهور",
+    plan: "4 ليفلات · 50 سيشن + مسابقات",
     builds: ["لعبة خمن الرقم", "رسومات بالturtle", "لعبة الثعبان"],
   },
   {
