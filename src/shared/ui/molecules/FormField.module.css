@@ -1,0 +1,27 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.label {
+  font-weight: 500;
+  font-size: var(--size-sm);
+  color: var(--color-text);
+}
+.optional {
+  margin-inline-start: var(--space-2);
+  color: var(--color-text-subtle);
+  font-weight: 400;
+}
+.hint,
+.error {
+  min-height: 1.2em;
+  font-size: var(--size-xs);
+  line-height: 1.5;
+}
+.hint {
+  color: var(--color-text-subtle);
+}
+.error {
+  color: var(--color-danger);
+}
