@@ -4,11 +4,11 @@ import { Icon, type IconName } from "@/shared/ui/atoms/Icon";
 import { ParentForm } from "./ParentForm";
 import styles from "./SubscribeSection.module.css";
 
-const perks: { icon: IconName; text: string }[] = [
-  { icon: "award", text: "الحصة الاولى مجانا ومن غير التزام" },
-  { icon: "users", text: "جروب صغير مناسب لسن ابنك ومستواه" },
-  { icon: "calendar", text: "حصتين في الاسبوع في مواعيد تناسبكم" },
-  { icon: "wallet", text: "اشتراك شهري، ومفيش باكدجات بتلزمك" },
+/* What happens after the form is sent (replaces a separate "how it works" section). */
+const next: { icon: IconName; title: string; text: string }[] = [
+  { icon: "calendar", title: "نكلمك على واتساب", text: "فريقنا بيكلمك عشان نتعرف ونحدد ميعاد يناسبكم." },
+  { icon: "laptop", title: "حصة تجريبية مجانا", text: "حصة تعارف لايف، ابنك بيجرب فيها ومن غير اي امتحان." },
+  { icon: "rocket", title: "يبدا الرحلة", text: "في جروب مناسب لسنه ومستواه، طفلين او 3 بس." },
 ];
 
 export function SubscribeSection() {
@@ -19,22 +19,26 @@ export function SubscribeSection() {
           <div className={styles.info}>
             <Doodle kind="code" color="rgb(255 255 255 / 0.18)" size={90} motion="float" style={{ top: "6%", insetInlineEnd: "6%" }} />
             <Doodle kind="spark" color="var(--yellow-400)" size={26} motion="pulse" style={{ bottom: "14%", insetInlineEnd: "12%" }} />
-            <Doodle kind="binary" color="rgb(248 160 248 / 0.3)" size={80} motion="drift" style={{ top: "38%", insetInlineStart: "6%" }} />
             <p className={styles.kicker}>اشترك دلوقتي</p>
             <h2 id="subscribe-title" className={styles.title}>
               احجز الحصة الاولى <span>مجانا</span>
             </h2>
-            <p className={styles.lead}>سيب بياناتك وفريقنا هيكلمك على واتساب يحدد معاك ميعاد يناسبكم.</p>
-            <ul role="list" className={styles.perks}>
-              {perks.map((p) => (
-                <li key={p.text}>
-                  <span>
+            <p className={styles.lead}>سيب بياناتك، وده اللي هيحصل بعدها:</p>
+            <ol role="list" className={styles.perks}>
+              {next.map((p, i) => (
+                <li key={p.title}>
+                  <span aria-hidden>
                     <Icon name={p.icon} size={20} />
                   </span>
-                  {p.text}
+                  <div>
+                    <strong>
+                      {i + 1}. {p.title}
+                    </strong>
+                    <p>{p.text}</p>
+                  </div>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
           <div className={styles.formCard}>
             <ParentForm />

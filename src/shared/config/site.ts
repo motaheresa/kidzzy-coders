@@ -6,7 +6,7 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://kidzzy-coders.vercel.app").replace(/\/$/, ""),
   title: "كيدزي كودرز | تعليم البرمجة للاطفال اونلاين من 6 لـ15 سنة",
   description:
-    "اكاديمية كيدزي كودرز بتعلم ولادك البرمجة اونلاين في حصص لايف وجروبات صغيرة، من Scratch وMIT App Inventor لحد Python والمواقع والتطبيقات والذكاء الاصطناعي. الحصة الاولى مجانا.",
+    "اكاديمية كيدزي كودرز بتعلم ولادك البرمجة اونلاين في حصص لايف وجروبات من طفلين او 3 بس، من Scratch وMIT App Inventor لحد Python والمواقع والتطبيقات والذكاء الاصطناعي. الحصة الاولى مجانا.",
   locale: "ar_EG",
   whatsapp: "201034957234",
   email: "kidzzycoders.eg@gmail.com",
