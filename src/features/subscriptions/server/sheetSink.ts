@@ -1,5 +1,5 @@
 import "server-only";
-import { EXPERIENCE, PREFERRED_TIMES, TRACKS, type Subscription } from "../lib/schema";
+import { EXPERIENCE, INSTRUCTOR_RATE, PREFERRED_TIMES, TRACKS, type Subscription } from "../lib/schema";
 
 /*
  * Sends one subscription to the Google Apps Script web app, which appends it
@@ -39,6 +39,9 @@ function toRow(s: Subscription): SheetRow {
       tracks: s.tracks.map((k) => TRACKS[k]).join("، "),
       experience: EXPERIENCE[s.experience],
       cvUrl: s.cvUrl ?? "",
+      rateAccepted: `موافق (${INSTRUCTOR_RATE.oneHour} للساعة / ${INSTRUCTOR_RATE.twoHours} للساعتين)`,
+      sampleType: s.hasRecording === "yes" ? "تسجيل سيشن" : s.hasRecording === "no" ? "فيديو تعريفي" : "",
+      videoUrl: s.videoUrl ?? "",
       about: s.about ?? "",
       source,
     },

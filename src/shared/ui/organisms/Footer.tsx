@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { navLinks, site, whatsappLink } from "@/shared/config/site";
 import { Container } from "../atoms/Container";
 import { Icon, WhatsAppIcon } from "../atoms/Icon";
@@ -35,11 +36,11 @@ export function Footer() {
           <ul role="list" className={styles.list}>
             {navLinks.map((l) => (
               <li key={l.href}>
-                <a href={l.href}>{l.label}</a>
+                <Link href={l.href}>{l.label}</Link>
               </li>
             ))}
             <li>
-              <a href="#subscribe">احجز حصة مجانية</a>
+              <Link href="/#subscribe">احجز حصة مجانية</Link>
             </li>
           </ul>
         </nav>
@@ -56,9 +57,9 @@ export function Footer() {
 
         <address className={styles.contact}>
           <p className={styles.heading}>كلمنا</p>
-          <a href={`tel:${site.phoneIntl}`}>
-            <Icon name="phone" size={18} />
-            <span dir="ltr">{site.phone}</span>
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon size={18} />
+            <span>واتساب</span>
           </a>
           <a href={`mailto:${site.email}`}>
             <Icon name="mail" size={18} />

@@ -76,20 +76,38 @@ export const EXPERIENCE = {
   gt3: "اكتر من 3 سنين",
 } as const;
 
-export const instructorSchema = z.object({
-  type: z.literal("instructor"),
+/** The instructor hourly rate shown in step 2; the applicant must accept it. */
+export const INSTRUCTOR_RATE = { oneHour: 65, twoHours: 130 } as const;
+
+const optionalUrl = z
+  .string()
+  .trim()
+  .max(300)
+  .refine((v) => v === "" || /^https?:\/\/\S+$/i.test(v), "اكتب لينك صحيح يبدا بhttps")
+  .optional();
+
+/** Step 1: who you are. */
+export const instructorStep1Schema = z.object({
   fullName: name,
   phone,
   email: z.string().trim().email("اكتب ايميل صحيح").max(120),
   tracks: z.array(z.enum(Object.keys(TRACKS) as [keyof typeof TRACKS])).min(1, "اختار مسار واحد على الاقل"),
   experience: z.enum(Object.keys(EXPERIENCE) as [keyof typeof EXPERIENCE], { message: "اختار سنين الخبرة" }),
-  cvUrl: z
-    .string()
-    .trim()
-    .max(300)
-    .refine((v) => v === "" || /^https?:\/\/\S+$/i.test(v), "اكتب لينك صحيح يبدا بhttps")
-    .optional(),
-  about: z.string().trim().max(800, "النبذة طويلة شوية").optional(),
+  cvUrl: optionalUrl,
+});
+
+/** Step 2: the rate and a sample of your teaching. */
+export const instructorStep2Schema = z.object({
+  rateAccepted: z.literal(true, { message: "لازم توافق على السعر عشان تقدر تقدم" }),
+  hasRecording: z.enum(["yes", "no"]).optional(),
+  videoUrl: optionalUrl,
+  about: z.string().trim().max(800, "التعليق طويل شوية").optional(),
+});
+
+export const instructorSchema = z.object({
+  type: z.literal("instructor"),
+  ...instructorStep1Schema.shape,
+  ...instructorStep2Schema.shape,
   website: honeypot,
   tracking,
 });

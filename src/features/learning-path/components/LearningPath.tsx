@@ -59,7 +59,7 @@ export function LearningPath() {
 
   return (
     <section ref={root} id="path" className={styles.section} aria-labelledby="path-title">
-      <JsonLd data={coursesSchema(stages.slice(0, 3).map((s) => ({ name: `${s.name} للاطفال`, description: s.summary, ages: s.ages })))} />
+      <JsonLd data={coursesSchema(stages.slice(0, 3).map((s) => ({ name: `${s.name} للاطفال`, description: s.summary })))} />
       <Doodle kind="zigzag" color="var(--yellow-400)" size={90} motion="none" style={{ top: "3%", insetInlineStart: "4%" }} parallax={0.3} />
       <Doodle kind="spark" color="var(--lilac-300)" size={28} motion="pulse" style={{ top: "20%", insetInlineEnd: "10%" }} />
       <Container>
@@ -115,7 +115,6 @@ export function LearningPath() {
                   <Icon name={s.icon} size={28} />
                 </span>
                 <h3 className={styles.name}>{s.name}</h3>
-                <span className={styles.ages}>{s.ages}</span>
                 <p className={styles.summary}>{s.summary}</p>
                 <ul role="list" className={styles.builds} aria-label="امثلة على اللي بيعمله">
                   {s.builds.map((b) => (

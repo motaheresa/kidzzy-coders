@@ -80,15 +80,6 @@
 .name {
   font-size: var(--size-xl);
 }
-.ages {
-  width: fit-content;
-  padding: 2px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--violet-50);
-  color: var(--violet-700);
-  font-size: var(--size-sm);
-  font-weight: 500;
-}
 .summary {
   color: var(--color-text-muted);
 }

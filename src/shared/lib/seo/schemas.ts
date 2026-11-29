@@ -14,12 +14,12 @@ export function organizationSchema() {
     image: `${site.url}/og.png`,
     description: site.description,
     email: site.email,
-    telephone: site.phoneIntl,
     areaServed: { "@type": "Country", name: "Egypt" },
     sameAs: [site.facebook],
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: site.phoneIntl,
+      email: site.email,
+      url: `https://wa.me/${site.whatsapp}`,
       contactType: "customer service",
       availableLanguage: ["Arabic"],
     },
@@ -38,7 +38,7 @@ export function websiteSchema() {
   };
 }
 
-export type CourseInfo = { name: string; description: string; ages: string };
+export type CourseInfo = { name: string; description: string };
 
 export function coursesSchema(courses: CourseInfo[]) {
   return {
@@ -52,7 +52,6 @@ export function coursesSchema(courses: CourseInfo[]) {
         name: c.name,
         description: c.description,
         inLanguage: "ar",
-        educationalLevel: c.ages,
         provider: { "@id": orgId },
         hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" },
       },
