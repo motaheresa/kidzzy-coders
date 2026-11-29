@@ -1,0 +1,56 @@
+.doodle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  display: block;
+}
+.doodle svg {
+  overflow: visible;
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+.drift {
+  animation: drift 14s ease-in-out infinite;
+}
+.spin {
+  animation: spin 22s linear infinite;
+}
+.pulse {
+  animation: pulse 3.2s ease-in-out infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-12px) rotate(6deg);
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  33% {
+    transform: translate(14px, -10px) rotate(10deg);
+  }
+  66% {
+    transform: translate(-10px, 8px) rotate(-8deg);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse {
+  50% {
+    transform: scale(1.25);
+    opacity: 0.6;
+  }
+}
+
+@media (max-width: 640px) {
+  .doodle {
+    opacity: 0.4;
+    scale: 0.7;
+  }
+}

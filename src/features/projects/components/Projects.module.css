@@ -1,0 +1,74 @@
+.section {
+  position: relative;
+  padding-block: var(--section-pad-y);
+  overflow: clip;
+}
+.marquee {
+  display: grid;
+  gap: var(--space-5);
+  transform: rotate(-2deg);
+  margin-block: var(--space-4);
+}
+.viewport {
+  direction: ltr; /* the track must start at the left edge to loop by xPercent */
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.track {
+  display: flex;
+  width: max-content;
+  gap: var(--space-5);
+  padding-inline-end: var(--space-5);
+}
+.card {
+  flex: none;
+  width: clamp(230px, 60vw, 320px);
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--white);
+  border: var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  direction: rtl;
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+.card:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+.shot {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--ink-100);
+}
+.shot img {
+  object-fit: cover;
+}
+.tool {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--yellow-400);
+  font-family: var(--font-code);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--ink-900);
+}
+.python {
+  background: #1769b5;
+  color: var(--white);
+}
+.caption {
+  padding: var(--space-3) var(--space-2) var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--size-lg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    overflow-x: auto;
+  }
+}

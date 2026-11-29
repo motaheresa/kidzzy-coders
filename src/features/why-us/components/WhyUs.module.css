@@ -1,0 +1,11 @@
+.section {
+  position: relative;
+  padding-block: var(--section-pad-y);
+}
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}

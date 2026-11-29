@@ -1,0 +1,171 @@
+/*
+ * Design tokens — three layers:
+ *   1. Primitive: raw values (palette, scales). Never used directly in components.
+ *   2. Semantic: what a value means in the UI (surface, text, primary...).
+ *   3. Component: values owned by one component (button, card, nav...).
+ * Components only read semantic and component tokens, so a theme change
+ * is a change in this file only.
+ */
+
+:root {
+  /* ---------- 1. Primitive ---------- */
+
+  /* Brand violet (KidzzyCoders official palette) */
+  --violet-50: #f7f2ff;
+  --violet-100: #efe4ff;
+  --violet-200: #dcc6ff;
+  --violet-300: #c29cff;
+  --violet-400: #a066f5;
+  --violet-500: #7828e7;
+  --violet-600: #7d0cd8;
+  --violet-700: #6409b3;
+  --violet-800: #4e0092;
+  --violet-900: #2f0a5c;
+  --violet-950: #1c0838;
+
+  /* Brand yellow */
+  --yellow-100: #fdf6cf;
+  --yellow-300: #f5e06b;
+  --yellow-400: #ecca13;
+  --yellow-600: #c9a700;
+  --yellow-700: #a68a00;
+
+  /* Accents */
+  --magenta-500: #a830a8;
+  --lilac-300: #f8a0f8;
+  --lilac-100: #fde6fd;
+  --mint-400: #2fd3a3;
+  --sky-400: #39b6ff;
+  --coral-400: #ff7a6b;
+
+  /* Neutrals (violet-tinted) */
+  --ink-900: #1f1236;
+  --ink-700: #3b2d55;
+  --ink-500: #6a5f80;
+  --ink-400: #8b819e;
+  --ink-200: #e6e0f0;
+  --ink-100: #f1edf7;
+  --paper: #fdfbff;
+  --white: #ffffff;
+
+  /* Type families (set by next/font in layout.tsx) */
+  --font-display-family: var(--font-marhey), "Segoe UI", Tahoma, sans-serif;
+  --font-body-family: var(--font-readex), "Segoe UI", Tahoma, sans-serif;
+  --font-code-family: var(--font-handjet), ui-monospace, monospace;
+
+  /* Fluid type scale (min @ 360px → max @ 1280px) */
+  --size-xs: 0.8125rem;
+  --size-sm: 0.9375rem;
+  --size-md: 1.0625rem;
+  --size-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+  --size-xl: clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem);
+  --size-2xl: clamp(1.75rem, 1.45rem + 1.4vw, 2.6rem);
+  --size-3xl: clamp(2.2rem, 1.7rem + 2.4vw, 3.9rem);
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 480ms;
+
+  /* ---------- 2. Semantic ---------- */
+
+  --color-bg: var(--paper);
+  --color-surface: var(--white);
+  --color-surface-soft: var(--violet-50);
+  --color-surface-tint: var(--violet-100);
+  --color-surface-inverse: var(--violet-950);
+
+  --color-text: var(--ink-900);
+  --color-text-muted: var(--ink-500);
+  --color-text-subtle: var(--ink-400);
+  --color-text-inverse: var(--white);
+  --color-text-on-accent: var(--ink-900);
+
+  --color-primary: var(--violet-500);
+  --color-primary-strong: var(--violet-800);
+  --color-primary-soft: var(--violet-100);
+  --color-accent: var(--yellow-400);
+  --color-accent-strong: var(--yellow-600);
+  --color-highlight: var(--lilac-300);
+  --color-glow: var(--magenta-500);
+
+  --color-border: var(--ink-200);
+  --color-border-strong: var(--violet-200);
+  --color-focus: var(--violet-500);
+  --color-success: #12a37a;
+  --color-danger: #d93a5b;
+  --color-whatsapp: #25d366;
+
+  --font-display: var(--font-display-family);
+  --font-body: var(--font-body-family);
+  --font-code: var(--font-code-family);
+
+  --shadow-card: 0 18px 45px rgb(78 0 146 / 0.08);
+  --shadow-card-hover: 0 26px 60px rgb(78 0 146 / 0.14);
+  --shadow-float: 0 12px 30px rgb(31 18 54 / 0.12);
+
+  --container-max: 1200px;
+  --container-pad: clamp(1rem, 4vw, 2rem);
+  --section-pad-y: clamp(4rem, 8vw, 7rem);
+
+  /* ---------- 3. Component ---------- */
+
+  /* Navbar */
+  --nav-height: 80px;
+  --nav-bg: rgb(253 251 255 / 0.82);
+  --nav-blur: 14px;
+  --nav-border: rgb(120 40 231 / 0.08);
+
+  /* Buttons — the "3D" solid drop shadow */
+  --btn-height: 52px;
+  --btn-height-lg: 60px;
+  --btn-radius: var(--radius-md);
+  --btn-depth: 6px;
+  --btn-primary-bg: var(--violet-500);
+  --btn-primary-bg-hover: var(--violet-600);
+  --btn-primary-fg: var(--white);
+  --btn-primary-depth-color: var(--violet-800);
+  --btn-accent-bg: var(--yellow-400);
+  --btn-accent-bg-hover: #f3d531;
+  --btn-accent-fg: var(--ink-900);
+  --btn-accent-depth-color: var(--yellow-700);
+  --btn-ghost-bg: var(--white);
+  --btn-ghost-fg: var(--violet-800);
+  --btn-ghost-border: var(--ink-200);
+
+  /* Cards */
+  --card-bg: var(--color-surface);
+  --card-radius: var(--radius-lg);
+  --card-pad: clamp(1.25rem, 2.5vw, 1.75rem);
+  --card-border: 1px solid rgb(120 40 231 / 0.08);
+
+  /* Inputs */
+  --input-height: 52px;
+  --input-radius: var(--radius-md);
+  --input-bg: var(--white);
+  --input-border: var(--ink-200);
+  --input-border-focus: var(--violet-500);
+}

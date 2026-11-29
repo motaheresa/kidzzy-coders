@@ -1,0 +1,72 @@
+.button {
+  --_bg: var(--btn-primary-bg);
+  --_bg-hover: var(--btn-primary-bg-hover);
+  --_fg: var(--btn-primary-fg);
+  --_depth-color: var(--btn-primary-depth-color);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--btn-height);
+  padding-inline: var(--space-6);
+  border: 0;
+  border-radius: var(--btn-radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--font-display);
+  font-size: var(--size-md);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 var(--btn-depth) 0 0 var(--_depth-color);
+  transform: translateY(0);
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:hover {
+  background: var(--_bg-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 calc(var(--btn-depth) + 2px) 0 0 var(--_depth-color);
+}
+
+.button:active {
+  transform: translateY(var(--btn-depth));
+  box-shadow: 0 0 0 0 var(--_depth-color);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.accent {
+  --_bg: var(--btn-accent-bg);
+  --_bg-hover: var(--btn-accent-bg-hover);
+  --_fg: var(--btn-accent-fg);
+  --_depth-color: var(--btn-accent-depth-color);
+}
+
+.ghost {
+  --_bg: var(--btn-ghost-bg);
+  --_bg-hover: var(--violet-50);
+  --_fg: var(--btn-ghost-fg);
+  --_depth-color: var(--ink-200);
+  outline: 1.5px solid var(--btn-ghost-border);
+  outline-offset: -1.5px;
+}
+
+.lg {
+  height: var(--btn-height-lg);
+  padding-inline: var(--space-8);
+  font-size: var(--size-lg);
+}
+
+.icon {
+  display: inline-flex;
+}

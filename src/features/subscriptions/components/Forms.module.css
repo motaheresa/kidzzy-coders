@@ -1,0 +1,111 @@
+.form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.grid {
+  display: grid;
+  gap: var(--space-2) var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+.fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.legend {
+  margin-bottom: var(--space-2);
+  font-weight: 500;
+  font-size: var(--size-sm);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-2) var(--space-4);
+  border: 1.5px solid var(--ink-200);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  cursor: pointer;
+  font-size: var(--size-sm);
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast),
+    color var(--duration-fast);
+}
+.chip span svg {
+  width: 0;
+  transition: width var(--duration-base) var(--ease-spring);
+}
+.chip input:checked + span {
+  background: var(--violet-500);
+  border-color: var(--violet-500);
+  color: var(--white);
+}
+.chip input:checked + span svg {
+  width: 16px;
+}
+.chip input:focus-visible + span {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.fieldError,
+.formError {
+  min-height: 1.2em;
+  font-size: var(--size-xs);
+  color: var(--color-danger);
+}
+.formError:empty {
+  display: none;
+}
+.submit {
+  width: 100%;
+}
+.note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-size: var(--size-xs);
+  color: var(--color-text-subtle);
+}
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) 0;
+  text-align: center;
+}
+.success:focus {
+  outline: none;
+}
+.success h3 {
+  font-size: var(--size-2xl);
+}
+.success p {
+  color: var(--color-text-muted);
+  max-width: 26rem;
+}
+.successWa {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-whatsapp);
+  color: var(--white);
+  font-weight: 700;
+}

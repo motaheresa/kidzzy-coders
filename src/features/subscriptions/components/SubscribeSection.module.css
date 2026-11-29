@@ -1,0 +1,76 @@
+.section {
+  padding-block: var(--section-pad-y);
+}
+.panel {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--white);
+  box-shadow: 0 40px 80px rgb(78 0 146 / 0.16);
+}
+.info {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  color: var(--white);
+  background:
+    radial-gradient(70% 60% at 20% 100%, rgb(168 48 168 / 0.6), transparent 70%),
+    linear-gradient(160deg, var(--violet-800), var(--violet-600));
+}
+.kicker {
+  width: fit-content;
+  padding: 2px 14px;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.14);
+  font-size: var(--size-sm);
+}
+.title {
+  font-size: var(--size-2xl);
+  color: var(--white);
+}
+.title span {
+  color: var(--yellow-400);
+}
+.lead {
+  color: rgb(255 255 255 / 0.85);
+}
+.perks {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+.perks li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.perks li > span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.12);
+  color: var(--yellow-400);
+}
+.call {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  font-weight: 500;
+  color: var(--yellow-300);
+}
+.formCard {
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+@media (min-width: 960px) {
+  .panel {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}

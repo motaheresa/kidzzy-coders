@@ -1,0 +1,136 @@
+.section {
+  position: relative;
+  padding-block: var(--section-pad-y);
+  background: linear-gradient(180deg, transparent, var(--color-surface-soft) 30%, var(--color-surface-soft) 70%, transparent);
+}
+.road {
+  display: none;
+}
+.roadSvg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.stages {
+  position: relative;
+}
+.rail {
+  position: absolute;
+  inset-inline-start: 26px;
+  top: 24px;
+  bottom: 24px;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--violet-100);
+}
+.railFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(var(--yellow-400), var(--violet-500), var(--magenta-500));
+  transform-origin: top;
+}
+.list {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-inline-start: 64px;
+  padding: var(--card-pad);
+  background: var(--card-bg);
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-card);
+  border-top: 6px solid var(--stage-color);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+.card:hover {
+  transform: translateY(-6px);
+}
+.step {
+  position: absolute;
+  inset-inline-start: -64px;
+  top: 18px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 4px solid var(--violet-500);
+  font-family: var(--font-code);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--violet-800);
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--stage-color) 22%, white);
+  color: var(--ink-900);
+}
+.name {
+  font-size: var(--size-xl);
+}
+.ages {
+  width: fit-content;
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--violet-50);
+  color: var(--violet-700);
+  font-size: var(--size-sm);
+  font-weight: 500;
+}
+.summary {
+  color: var(--color-text-muted);
+}
+.builds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+.builds li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-100);
+  font-size: var(--size-xs);
+  line-height: 2;
+}
+.builds svg {
+  color: var(--color-success);
+}
+.cta {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-12);
+}
+
+@media (min-width: 900px) {
+  .road {
+    display: block;
+    margin-bottom: var(--space-6);
+  }
+  .rail,
+  .step {
+    display: none;
+  }
+  .list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .card {
+    margin-inline-start: 0;
+  }
+}

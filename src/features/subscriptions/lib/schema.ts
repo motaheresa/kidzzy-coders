@@ -1,0 +1,111 @@
+import { z } from "zod";
+
+/*
+ * Shared by the forms (client) and the route handler (server),
+ * so both validate with exactly the same rules and messages.
+ */
+
+const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+
+/** Converts Arabic/Persian digits to Latin and drops spaces, dashes and brackets. */
+export function normalizePhone(raw: string): string {
+  return raw
+    .replace(/[٠-٩]/g, (d) => String(ARABIC_DIGITS.indexOf(d)))
+    .replace(/[۰-۹]/g, (d) => String(PERSIAN_DIGITS.indexOf(d)))
+    .replace(/[\s\-().]/g, "");
+}
+
+const phone = z
+  .string()
+  .trim()
+  .transform(normalizePhone)
+  .refine((v) => /^(\+?20|0)?1[0125]\d{8}$/.test(v) || /^\+\d{8,15}$/.test(v), {
+    message: "اكتب رقم موبايل صحيح، مثلا 01012345678",
+  });
+
+const name = z.string().trim().min(2, "اكتب الاسم").max(80, "الاسم طويل شوية");
+
+/** Hidden honeypot field: real people leave it empty. */
+const honeypot = z.string().max(0).optional();
+
+const tracking = z
+  .object({
+    utm_source: z.string().max(100).optional(),
+    utm_medium: z.string().max(100).optional(),
+    utm_campaign: z.string().max(150).optional(),
+    utm_content: z.string().max(150).optional(),
+    fbclid: z.string().max(300).optional(),
+    page: z.string().max(300).optional(),
+  })
+  .optional();
+
+export const AGES = Array.from({ length: 10 }, (_, i) => i + 6); // 6..15
+
+export const PREFERRED_TIMES = {
+  morning: "الصبح",
+  afternoon: "بعد الضهر",
+  evening: "بالليل",
+} as const;
+
+export const parentSchema = z.object({
+  type: z.literal("parent"),
+  parentName: name,
+  phone,
+  childAge: z.coerce
+    .number({ message: "اختار سن ابنك" })
+    .int()
+    .min(6, "اختار سن ابنك")
+    .max(15, "اختار سن ابنك"),
+  preferredTime: z.enum(Object.keys(PREFERRED_TIMES) as [keyof typeof PREFERRED_TIMES], { message: "اختار الوقت المناسب" }),
+  website: honeypot,
+  tracking,
+});
+
+export const TRACKS = {
+  scratch: "Scratch",
+  mit: "MIT App Inventor",
+  python: "Python",
+  web: "مواقع",
+  ai: "ذكاء اصطناعي",
+} as const;
+
+export const EXPERIENCE = {
+  lt1: "اقل من سنة",
+  "1to3": "من سنة لـ3",
+  gt3: "اكتر من 3 سنين",
+} as const;
+
+export const instructorSchema = z.object({
+  type: z.literal("instructor"),
+  fullName: name,
+  phone,
+  email: z.string().trim().email("اكتب ايميل صحيح").max(120),
+  tracks: z.array(z.enum(Object.keys(TRACKS) as [keyof typeof TRACKS])).min(1, "اختار مسار واحد على الاقل"),
+  experience: z.enum(Object.keys(EXPERIENCE) as [keyof typeof EXPERIENCE], { message: "اختار سنين الخبرة" }),
+  cvUrl: z
+    .string()
+    .trim()
+    .max(300)
+    .refine((v) => v === "" || /^https?:\/\/\S+$/i.test(v), "اكتب لينك صحيح يبدا بhttps")
+    .optional(),
+  about: z.string().trim().max(800, "النبذة طويلة شوية").optional(),
+  website: honeypot,
+  tracking,
+});
+
+export const subscriptionSchema = z.discriminatedUnion("type", [parentSchema, instructorSchema]);
+
+export type ParentInput = z.input<typeof parentSchema>;
+export type InstructorInput = z.input<typeof instructorSchema>;
+export type Subscription = z.output<typeof subscriptionSchema>;
+
+/** Flattens zod issues to { field: firstMessage }. */
+export function fieldErrors(error: z.ZodError): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const issue of error.issues) {
+    const key = String(issue.path[0] ?? "form");
+    if (!out[key]) out[key] = issue.message;
+  }
+  return out;
+}

@@ -1,0 +1,106 @@
+.section {
+  position: relative;
+  padding-block: var(--section-pad-y);
+  background: linear-gradient(180deg, transparent, var(--color-surface-soft) 25%);
+}
+.layout {
+  display: grid;
+  gap: var(--space-8);
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.perks {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.perks li {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--white);
+  border: var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.perks h3 {
+  font-size: var(--size-lg);
+}
+.perks p {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--yellow-100);
+  color: var(--yellow-700);
+}
+.process {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border: 2px dashed var(--violet-200);
+}
+.processTitle {
+  font-family: var(--font-display);
+  font-size: var(--size-lg);
+  margin-bottom: var(--space-4);
+}
+.process ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.process li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 500;
+}
+.process li span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--violet-500);
+  color: var(--white);
+  font-family: var(--font-code);
+  font-size: 1.1rem;
+}
+.process li:not(:last-child)::after {
+  content: "←";
+  margin-inline-start: var(--space-2);
+  color: var(--violet-300);
+}
+.req {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+.formCard {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 30px 70px rgb(78 0 146 / 0.12);
+  border-top: 6px solid var(--yellow-400);
+}
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr 1.1fr;
+    align-items: start;
+  }
+  .perks {
+    grid-template-columns: 1fr 1fr;
+  }
+}
