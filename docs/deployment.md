@@ -54,10 +54,17 @@ PM2 starts `server.js` with `node --env-file=../shared/.env`, so a change to `.e
 aaPanel → Website → **Proxy Project** `kidzzy-coders.com` (domains `kidzzy-coders.com` and
 `www.kidzzy-coders.com`):
 
-- `location ^~ /` proxies to `http://127.0.0.1:3001` with `proxy_set_header Host $http_host`,
-  so Next.js sees which name was asked for and can redirect `www`,
+- `location ^~ /` proxies to `http://127.0.0.1:3001` with **Send Host `$host`**, so Next.js sees
+  which name was asked for and can redirect `www`. Not `$http_host`: over HTTP/2 the browser sends
+  `:authority`, not a `Host` header, so `$http_host` is empty and Next.js would see `127.0.0.1:3001`.
+- The rule's **Config** tab adds `proxy_cache off;` and `proxy_set_header X-Forwarded-Proto $scheme;`.
+  aaPanel turns on `proxy_cache cache_one` for every site in its global Nginx config, keyed on
+  `127.0.0.1:3001` + path (no domain). Next.js sends `s-maxage=31536000` for static pages, so
+  without `off` Nginx would keep serving an old page for a year after a deploy, and `www` would get
+  the cached page instead of its redirect.
 - a Let's Encrypt certificate for both names (file verification, renewed by aaPanel),
-- **Force HTTPS** on, so `http://` answers 301 to `https://`.
+- **Force HTTPS** on, so `http://` answers 301 to `https://`. Saving the URL Proxy settings can
+  turn it off again: check the SSL tab after changing them.
 
 The site root aaPanel made, `/www/wwwroot/kidzzy-coders.com`, only holds the certificate
 check files. The app itself lives in `/www/wwwroot/kidzzy-landing`.
@@ -71,9 +78,15 @@ Next.js itself sends `www` and the old Vercel address to `https://kidzzy-coders.
 
 ## GitHub settings (repo motaheresa/kidzzy-coders)
 
-- Environment `production` with a required reviewer.
-- Environment secrets: `SSH_HOST`, `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS` (same values as kidzzy-admin).
-- Repository variable: `SSH_USER=deploy`.
+Environment `Production` (names are not case-sensitive, so the workflow's `production` uses it):
+
+- Required reviewer: `motaheresa`.
+- Secrets: `SSH_HOST` (162.35.31.64), `SSH_KNOWN_HOSTS` (the server's ed25519 host key from
+  `ssh-keyscan`), `SSH_PRIVATE_KEY` (a key made only for this repo; its public half is the last
+  line of `/home/deploy/.ssh/authorized_keys`, and no copy of the private half is on the server).
+- Variable: `SSH_USER=deploy`.
+
+Changes that touch only `docs/` or Markdown files do not run the workflow.
 
 ## Useful commands on the server (as `deploy`)
 
