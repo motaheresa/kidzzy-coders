@@ -1,0 +1,121 @@
+name: deploy
+
+# Every push to main builds the site here on GitHub, then (after the production
+# environment's reviewer approves) copies the build to the VPS and restarts it under PM2.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+
+      - name: Build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://kidzzy-coders.com
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npm run build
+
+      # The standalone server does not include static files; they are copied next to it.
+      - name: Assemble the release
+        run: |
+          set -euo pipefail
+          cp -r public .next/standalone/
+          mkdir -p .next/standalone/.next
+          cp -r .next/static .next/standalone/.next/
+          test -f .next/standalone/server.js
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: release
+          path: .next/standalone
+          include-hidden-files: true
+          retention-days: 7
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    # Secrets live on this environment. A required reviewer there is the approval gate.
+    environment: production
+    concurrency:
+      group: deploy-landing-production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      APP_DIR: /www/wwwroot/kidzzy-landing
+      PM2_NAME: kidzzy-landing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release
+
+      - name: Load the deploy key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Copy the build and restart
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ vars.SSH_USER }}
+        run: |
+          set -euo pipefail
+          test -f release/server.js
+          if [[ -z "${SSH_HOST}" || -z "${SSH_USER}" ]]; then
+            echo "SSH_HOST (secret) and SSH_USER (variable) are required" >&2
+            exit 1
+          fi
+          dest="${SSH_USER}@${SSH_HOST}"
+          ssh_opts="-i $HOME/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          # Stop before touching anything if the server is not prepared (folders and .env).
+          ssh $ssh_opts "$dest" "test -d '${APP_DIR}/app' && test -f '${APP_DIR}/shared/.env'"
+          # --delay-updates swaps the files in at the end, so the running site never sees half a build.
+          rsync -az --delete --delay-updates -e "ssh $ssh_opts" release/ "${dest}:${APP_DIR}/app/"
+          ssh $ssh_opts "$dest" "set -euo pipefail; . ~/.nvm/nvm.sh; cd '${APP_DIR}/app';
+            if pm2 describe '${PM2_NAME}' >/dev/null 2>&1; then
+              pm2 restart '${PM2_NAME}' --update-env
+            else
+              pm2 start server.js --name '${PM2_NAME}' --node-args='--env-file=${APP_DIR}/shared/.env'
+            fi
+            pm2 save"
+
+      - name: Check the live site
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 10); do
+            if curl -fsS -o /dev/null https://kidzzy-coders.com/; then
+              echo "kidzzy-coders.com is up"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "kidzzy-coders.com did not answer after the deploy" >&2
+          exit 1
