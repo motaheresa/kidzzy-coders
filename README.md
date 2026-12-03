@@ -78,7 +78,9 @@ JSON-LD (EducationalOrganization, WebSite, Course list, FAQPage), `sitemap.xml`,
 web manifest, semantic landmarks and headings, image alt text, static rendering.
 Set `NEXT_PUBLIC_SITE_URL` to the final domain so canonical and sitemap URLs use it.
 
-## Deploying on Vercel
+## Deployment
 
-The Vercel project was created for the old static site, so in **Settings → Build & Deployment**
-set **Framework Preset** to **Next.js** (build command and output directory back to default).
+The site runs on the academy's aaPanel VPS at https://kidzzy-coders.com, next to the admin
+system on app.kidzzy-coders.com. A push to `main` builds it on GitHub Actions and, after
+approval, copies it to the server and restarts it. Details, server layout and settings are
+in `docs/deployment.md`.
