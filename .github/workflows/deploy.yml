@@ -99,7 +99,12 @@ jobs:
           ssh $ssh_opts "$dest" "test -d '${APP_DIR}/app' && test -f '${APP_DIR}/shared/.env'"
           # --delay-updates swaps the files in at the end, so the running site never sees half a build.
           rsync -az --delete --delay-updates -e "ssh $ssh_opts" release/ "${dest}:${APP_DIR}/app/"
-          ssh $ssh_opts "$dest" "set -euo pipefail; . ~/.nvm/nvm.sh; cd '${APP_DIR}/app';
+          # A non-interactive SSH shell loads no nvm, so the newest Node 22 from nvm goes first on PATH
+          # (the same Node the pm2-deploy systemd unit runs PM2 with).
+          ssh $ssh_opts "$dest" "set -euo pipefail;
+            node_bin=\$(ls -d \$HOME/.nvm/versions/node/v22.*/bin 2>/dev/null | sort -V | tail -1);
+            test -n \"\$node_bin\"; export PATH=\"\$node_bin:\$PATH\";
+            cd '${APP_DIR}/app';
             if pm2 describe '${PM2_NAME}' >/dev/null 2>&1; then
               pm2 restart '${PM2_NAME}' --update-env
             else
