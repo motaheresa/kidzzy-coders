@@ -51,10 +51,20 @@ PM2 starts `server.js` with `node --env-file=../shared/.env`, so a change to `.e
 
 ## Nginx (aaPanel)
 
-The site `kidzzy-coders.com` (with `www.kidzzy-coders.com` as a second domain) has:
+aaPanel → Website → **Proxy Project** `kidzzy-coders.com` (domains `kidzzy-coders.com` and
+`www.kidzzy-coders.com`):
 
-- a reverse proxy from `/` to `http://127.0.0.1:3001`, which passes the `Host` header,
-- a Let's Encrypt certificate for both names, with HTTPS forced.
+- `location ^~ /` proxies to `http://127.0.0.1:3001` with `proxy_set_header Host $http_host`,
+  so Next.js sees which name was asked for and can redirect `www`,
+- a Let's Encrypt certificate for both names (file verification, renewed by aaPanel),
+- **Force HTTPS** on, so `http://` answers 301 to `https://`.
+
+The site root aaPanel made, `/www/wwwroot/kidzzy-coders.com`, only holds the certificate
+check files. The app itself lives in `/www/wwwroot/kidzzy-landing`.
+
+Until 2026-12-03 `kidzzy-coders.com` was also a second domain of the admin site
+(`server_name kidzzy-coders.com app.kidzzy-coders.com`), so the root showed the admin app.
+It was removed from there; the admin site now answers only `app.kidzzy-coders.com`.
 
 Next.js itself sends `www` and the old Vercel address to `https://kidzzy-coders.com`
 (see `redirects()` in `next.config.ts`).
