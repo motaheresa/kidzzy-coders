@@ -77,6 +77,16 @@
   background: color-mix(in srgb, var(--stage-color) 22%, white);
   color: var(--ink-900);
 }
+.phase {
+  align-self: flex-start;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--stage-color) 18%, white);
+  color: var(--ink-700);
+  font-size: var(--size-xs);
+  font-weight: 600;
+  line-height: 2;
+}
 .name {
   font-size: var(--size-xl);
 }
@@ -107,6 +117,10 @@
 .summary {
   color: var(--color-text-muted);
 }
+.note {
+  font-size: var(--size-xs);
+  color: var(--color-text-subtle);
+}
 .builds {
   display: flex;
   flex-wrap: wrap;
@@ -133,7 +147,8 @@
   margin-top: var(--space-12);
 }
 
-@media (min-width: 900px) {
+/* 5 stages need the width: below 1100px the vertical rail layout stays. */
+@media (min-width: 1100px) {
   .road {
     display: block;
     margin-bottom: var(--space-6);
@@ -143,7 +158,8 @@
     display: none;
   }
   .list {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-4);
   }
   .card {
     margin-inline-start: 0;

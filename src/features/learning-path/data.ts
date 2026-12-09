@@ -6,9 +6,13 @@ export type Stage = {
   icon: IconName;
   color: string;
   summary: string;
-  /** Course length shown on the card, as set by the academy. */
+  /** Course length shown on the card, as set by the academy (approximate). */
   duration: string;
   plan?: string;
+  /** Which part of the path this stage belongs to. */
+  phase?: string;
+  /** Extra line under the summary, e.g. who can skip the stage. */
+  note?: string;
   builds: string[];
 };
 
@@ -20,8 +24,9 @@ export const stages: Stage[] = [
     icon: "puzzle",
     color: "var(--yellow-400)",
     summary: "بيبرمج بالبلوكات ويتعلم يفكر زي المبرمج، من غير ما يكتب ولا سطر كود.",
-    duration: "4 شهور",
+    duration: "حوالي 4 شهور",
     plan: "4 ليفلات · 36 سيشن",
+    phase: "مرحلة تمهيدية",
     builds: ["العاب منصات ومتاهات", "قصص متحركة", "العاب تجميع ونقط"],
   },
   {
@@ -30,9 +35,22 @@ export const stages: Stage[] = [
     icon: "smartphone",
     color: "var(--mint-400)",
     summary: "بيعمل تطبيقات موبايل حقيقية ويجربها على تليفونه بنفسه.",
-    duration: "شهرين",
+    duration: "حوالي شهرين",
     plan: "3 ليفلات · 27 سيشن",
+    phase: "مرحلة تمهيدية",
     builds: ["تطبيق كويز", "الة حاسبة", "العاب موبايل بسيطة"],
+  },
+  {
+    key: "p5",
+    name: "p5.js",
+    icon: "gamepad",
+    color: "var(--coral-400)",
+    summary: "اول كود حقيقي بالJavaScript: بيرسم ويحرك ويعمل العابه وبيشوف نتيجة الكود قدامه على طول.",
+    duration: "حوالي شهرين",
+    plan: "2 ليفل · 18 سيشن",
+    phase: "مرحلة تمهيدية",
+    note: "من 13 سنة ممكن يعديها ويدخل Python بعد اختبار بسيط.",
+    builds: ["لعبة اصطاد النجمة", "رسم وانيميشن بالكود", "لعبة تفادى النيازك"],
   },
   {
     key: "python",
@@ -40,8 +58,9 @@ export const stages: Stage[] = [
     icon: "code",
     color: "var(--sky-400)",
     summary: "اول لغة برمجة حقيقية: بيكتب كود بايده ويرسم بالturtle ويبني العاب.",
-    duration: "6 شهور",
+    duration: "حوالي 6 شهور",
     plan: "4 ليفلات · 50 سيشن + مسابقات",
+    phase: "اساسيات البرمجة",
     builds: ["لعبة خمن الرقم", "رسومات بالturtle", "لعبة الثعبان"],
   },
   {

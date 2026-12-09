@@ -12,10 +12,11 @@ import { coursesSchema } from "@/shared/lib/seo/schemas";
 import { stages } from "../data";
 import styles from "./LearningPath.module.css";
 
-/* Road through the 4 stops, right to left (RTL): x = 1050 → 150. */
-const ROAD = "M1180 70 C 1120 70 1100 70 1050 70 C 950 70 900 20 750 20 C 600 20 600 110 450 110 C 300 110 250 70 150 70 C 90 70 60 70 20 70";
-const NODES = [1050, 750, 450, 150];
-const NODE_Y = [70, 20, 110, 70];
+/* Road through the 5 stops, right to left (RTL): x = 1080 → 120. */
+const ROAD =
+  "M1180 70 C 1140 70 1110 70 1080 70 C 1000 70 940 20 840 20 C 740 20 700 110 600 110 C 500 110 460 20 360 20 C 260 20 200 70 120 70 C 80 70 50 70 20 70";
+const NODES = [1080, 840, 600, 360, 120];
+const NODE_Y = [70, 20, 110, 20, 70];
 
 export function LearningPath() {
   const root = useRef<HTMLElement>(null);
@@ -42,7 +43,7 @@ export function LearningPath() {
               0,
             );
           q(".road-node").forEach((node, i) => {
-            tl.fromTo(node, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.08, ease: "back.out(3)" }, 0.06 + i * 0.27);
+            tl.fromTo(node, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.08, ease: "back.out(3)" }, 0.06 + i * 0.21);
           });
         } else {
           gsap.fromTo(
@@ -59,7 +60,7 @@ export function LearningPath() {
 
   return (
     <section ref={root} id="path" className={styles.section} aria-labelledby="path-title">
-      <JsonLd data={coursesSchema(stages.slice(0, 3).map((s) => ({ name: `${s.name} للاطفال`, description: s.summary })))} />
+      <JsonLd data={coursesSchema(stages.filter((s) => s.key !== "track").map((s) => ({ name: `${s.name} للاطفال`, description: s.summary })))} />
       <Doodle kind="zigzag" color="var(--yellow-400)" size={90} motion="none" style={{ top: "3%", insetInlineStart: "4%" }} parallax={0.3} />
       <Doodle kind="spark" color="var(--lilac-300)" size={28} motion="pulse" style={{ top: "20%", insetInlineEnd: "10%" }} />
       <Container>
@@ -71,7 +72,7 @@ export function LearningPath() {
               من اول بلوك لحد <span className="hl">الذكاء الاصطناعي</span>
             </>
           }
-          subtitle="مسار متدرج، وابنك بيبدا من المرحلة المناسبة لسنه ومستواه. بنحددها مع بعض في الحصة المجانية."
+          subtitle="مسار متدرج، وابنك بيبدا من المرحلة المناسبة لسنه ومستواه. بنحددها مع بعض في الحصة المجانية، والمدد تقريبية وبتختلف حسب مستوى الطفل وسنه."
         />
 
         <div className={styles.road} data-road aria-hidden>
@@ -114,6 +115,7 @@ export function LearningPath() {
                 <span className={styles.icon} aria-hidden>
                   <Icon name={s.icon} size={28} />
                 </span>
+                {s.phase ? <span className={styles.phase}>{s.phase}</span> : null}
                 <h3 className={styles.name}>{s.name}</h3>
                 <p className={styles.duration}>
                   <span className={styles.chip}>
@@ -123,6 +125,7 @@ export function LearningPath() {
                   {s.plan ? <span className={styles.plan}>{s.plan}</span> : null}
                 </p>
                 <p className={styles.summary}>{s.summary}</p>
+                {s.note ? <p className={styles.note}>{s.note}</p> : null}
                 <ul role="list" className={styles.builds} aria-label="امثلة على اللي بيعمله">
                   {s.builds.map((b) => (
                     <li key={b}>

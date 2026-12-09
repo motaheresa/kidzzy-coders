@@ -18,6 +18,8 @@ export const metadata: Metadata = {
     "سكراتش للاطفال",
     "بايثون للاطفال",
     "MIT App Inventor",
+    "p5.js",
+    "جافاسكريبت للاطفال",
     "Scratch",
     "Python",
     "كيدزي كودرز",

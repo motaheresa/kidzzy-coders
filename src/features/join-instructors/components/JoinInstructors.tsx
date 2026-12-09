@@ -27,7 +27,7 @@ export function JoinInstructors() {
             بتحب البرمجة والاطفال؟ <span className="hl">درّس معانا</span>
           </h1>
           <p className={styles.lead}>
-            بندور على مدرسين بيعرفوا يشرحوا ببساطة وصبر، في Scratch وMIT App Inventor وPython والمواقع والذكاء الاصطناعي. التقديم
+            بندور على مدرسين بيعرفوا يشرحوا ببساطة وصبر، في Scratch وMIT App Inventor وp5.js وPython والمواقع والذكاء الاصطناعي. التقديم
             خطوتين وبياخد دقايق.
           </p>
         </header>
