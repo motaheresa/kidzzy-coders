@@ -50,6 +50,7 @@ export function Footer() {
           <ul role="list" className={styles.list}>
             <li>Scratch</li>
             <li>MIT App Inventor</li>
+            <li>p5.js</li>
             <li>Python</li>
             <li>المواقع والتطبيقات والذكاء الاصطناعي</li>
           </ul>

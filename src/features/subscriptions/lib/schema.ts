@@ -65,6 +65,7 @@ export const parentSchema = z.object({
 export const TRACKS = {
   scratch: "Scratch",
   mit: "MIT App Inventor",
+  p5: "p5.js",
   python: "Python",
   web: "مواقع",
   ai: "ذكاء اصطناعي",

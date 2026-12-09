@@ -7,7 +7,7 @@ import { JoinInstructors } from "@/features/join-instructors/components/JoinInst
 
 const title = "انضم لفريق مدرسين كيدزي كودرز";
 const description =
-  "بتدرس برمجة للاطفال؟ قدم كمدرس في كيدزي كودرز: حصص اونلاين من بيتك، مواعيد مرنة، ومنهج جاهز في Scratch وMIT App Inventor وPython.";
+  "بتدرس برمجة للاطفال؟ قدم كمدرس في كيدزي كودرز: حصص اونلاين من بيتك، مواعيد مرنة، ومنهج جاهز في Scratch وMIT App Inventor وp5.js وPython.";
 
 export const metadata: Metadata = {
   title,
