@@ -90,6 +90,14 @@
 .name {
   font-size: var(--size-xl);
 }
+.tagline {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-body);
+  font-size: var(--size-sm);
+  font-weight: 600;
+  color: var(--ink-700);
+}
 .duration {
   display: flex;
   flex-wrap: wrap;

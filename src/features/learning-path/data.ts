@@ -9,6 +9,8 @@ export type Stage = {
   /** Course length shown on the card, as set by the academy (approximate). */
   duration: string;
   plan?: string;
+  /** Short name parents see under the course name. */
+  tagline?: string;
   /** Which part of the path this stage belongs to. */
   phase?: string;
   /** Extra line under the summary, e.g. who can skip the stage. */
@@ -43,6 +45,7 @@ export const stages: Stage[] = [
   {
     key: "p5",
     name: "p5.js",
+    tagline: "ارسم والعب بالكود",
     icon: "gamepad",
     color: "var(--coral-400)",
     summary: "اول كود حقيقي بالJavaScript: بيرسم ويحرك ويعمل العابه وبيشوف نتيجة الكود قدامه على طول.",

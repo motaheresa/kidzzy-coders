@@ -116,7 +116,10 @@ export function LearningPath() {
                   <Icon name={s.icon} size={28} />
                 </span>
                 {s.phase ? <span className={styles.phase}>{s.phase}</span> : null}
-                <h3 className={styles.name}>{s.name}</h3>
+                <h3 className={styles.name}>
+                  {s.name}
+                  {s.tagline ? <span className={styles.tagline}>{s.tagline}</span> : null}
+                </h3>
                 <p className={styles.duration}>
                   <span className={styles.chip}>
                     <Icon name="clock" size={16} />
